@@ -32,8 +32,12 @@ with tempfile.TemporaryDirectory() as d:
     if a.t1:
         cmd += ["-t", str(a.t1 - a.t0)]
     subprocess.run(cmd + ["-ac", "1", "-ar", "16000", str(wav)], check=True)
+    import wave
+    import numpy as np
+    with wave.open(str(wav)) as wf:  # load PCM ourselves (avoids PyAV API drift)
+        pcm = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
     model = WhisperModel(a.model, device="cpu", compute_type="int8")
-    segs, info = model.transcribe(str(wav), language="he", word_timestamps=True, vad_filter=True)
+    segs, info = model.transcribe(pcm, language="he", word_timestamps=True, vad_filter=True)
     words = [{"text": w.word.strip(), "start": round(w.start + a.t0, 3), "end": round(w.end + a.t0, 3)} for s in segs for w in s.words]
 
 out = pathlib.Path(a.clip).with_suffix(".words.json")
