@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>AC story</title>
+<style>
+  @font-face { font-family: H; src: url(../../../.claude/skills/hebrew-video-ads/fonts/heebo-900-merged.ttf); font-weight: 900; }
+  @font-face { font-family: H; src: url(../../../.claude/skills/hebrew-video-ads/fonts/heebo-800-merged.ttf); font-weight: 800; }
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d1230; font-family: H, sans-serif; }
+  svg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .cap { position: absolute; left: 50px; right: 50px; top: 96px; text-align: center; color: #fff; font-weight: 900; font-size: 70px; line-height: 1.12; padding: 22px 24px 26px; border-radius: 48px; background: rgba(7,12,36,.78); box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); opacity: 0; }
+  .cap em { font-style: normal; color: #ffd166; }
+  .cap.clean em { color: #5ef2e0; }
+  .end { position: absolute; inset: 0; background: radial-gradient(120% 70% at 50% 30%, #12408a 0%, #0a2a62 45%, #061a40 100%); opacity: 0; color: #fff; text-align: center; }
+  .end .logo { position: absolute; top: 150px; left: 50%; width: 220px; transform: translateX(-50%); background: #fff; border-radius: 40px; padding: 22px; }
+  .end h2 { position: absolute; top: 470px; width: 100%; font-weight: 900; font-size: 92px; line-height: 1.1; }
+  .end h2 span { color: #5ef2e0; }
+  .end .card { position: absolute; top: 760px; left: 130px; right: 130px; background: #fff; color: #0a2a62; border-radius: 60px; padding: 46px 30px 40px; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
+  .end .card .from { font-weight: 800; font-size: 54px; }
+  .end .card .price { font-weight: 900; font-size: 220px; line-height: 1; direction: ltr; }
+  .end .card .price small { font-size: 104px; margin-left: 6px; }
+  .end .card .unit { font-weight: 800; font-size: 62px; }
+  .end .card .tag { margin-top: 22px; display: inline-block; background: #ffd166; color: #061a40; font-weight: 900; font-size: 46px; padding: 12px 40px; border-radius: 40px; }
+  .end .cta { position: absolute; bottom: 250px; left: 50%; transform: translateX(-50%); background: #2cc3b5; color: #062f2c; font-weight: 900; font-size: 68px; padding: 32px 84px; border-radius: 100px; white-space: nowrap; box-shadow: 0 0 0 0 rgba(44,195,181,.6); }
+  .end .foot { position: absolute; bottom: 120px; width: 100%; font-weight: 800; font-size: 38px; color: #bcd2ec; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3270"/><stop offset="1" stop-color="#1b2152"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a4f"/><stop offset="1" stop-color="#22173a"/></linearGradient>
+    <radialGradient id="lampGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="acBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6f1"/></linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3326"/><stop offset="1" stop-color="#151a12"/></linearGradient>
+    <linearGradient id="fresh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ef2e0" stop-opacity=".9"/><stop offset="1" stop-color="#5ef2e0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="jet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bff6ff" stop-opacity="0"/><stop offset=".5" stop-color="#e9fdff" stop-opacity=".95"/><stop offset="1" stop-color="#bff6ff" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="bug">
+      <circle r="34" fill="#8be06b"/>
+      <circle r="34" fill="none" stroke="#4f9e37" stroke-width="5"/>
+      <g stroke="#4f9e37" stroke-width="5" stroke-linecap="round">
+        <line x1="0" y1="-34" x2="0" y2="-50"/><line x1="24" y1="-24" x2="36" y2="-36"/><line x1="34" y1="0" x2="50" y2="0"/><line x1="24" y1="24" x2="36" y2="36"/>
+        <line x1="0" y1="34" x2="0" y2="50"/><line x1="-24" y1="24" x2="-36" y2="36"/><line x1="-34" y1="0" x2="-50" y2="0"/><line x1="-24" y1="-24" x2="-36" y2="-36"/>
+      </g>
+      <circle cx="-11" cy="-6" r="9" fill="#fff"/><circle cx="11" cy="-6" r="9" fill="#fff"/>
+      <circle cx="-9" cy="-4" r="4.5" fill="#1b1b1b"/><circle cx="13" cy="-4" r="4.5" fill="#1b1b1b"/>
+      <path d="M-12 14 Q0 6 12 14" stroke="#1b1b1b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="bug2">
+      <ellipse rx="40" ry="26" fill="#b886ff"/>
+      <ellipse rx="40" ry="26" fill="none" stroke="#7a4cc9" stroke-width="5"/>
+      <circle cx="-12" cy="-4" r="8" fill="#fff"/><circle cx="10" cy="-4" r="8" fill="#fff"/>
+      <circle cx="-10" cy="-2" r="4" fill="#1b1b1b"/><circle cx="12" cy="-2" r="4" fill="#1b1b1b"/>
+      <path d="M-10 12 L10 12" stroke="#1b1b1b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M38 0 q22 -10 30 6" stroke="#7a4cc9" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- ===== ROOM (camera group) ===== -->
+  <g id="cam">
+    <rect width="1080" height="1920" fill="url(#wall)"/>
+    <rect y="1420" width="1080" height="500" fill="url(#floor)"/>
+    <!-- window -->
+    <g transform="translate(90 640)">
+      <rect width="300" height="380" rx="18" fill="#141a44" stroke="#3d4690" stroke-width="12"/>
+      <circle cx="210" cy="110" r="44" fill="#f6f1d3"/><circle cx="228" cy="100" r="40" fill="#141a44"/>
+      <circle cx="70" cy="80" r="4" fill="#fff"/><circle cx="120" cy="230" r="3" fill="#fff"/><circle cx="240" cy="290" r="3" fill="#fff"/>
+      <line x1="150" y1="0" x2="150" y2="380" stroke="#3d4690" stroke-width="10"/>
+      <g class="rain" stroke="#7f8fd6" stroke-width="4" stroke-linecap="round" opacity=".7"></g>
+    </g>
+    <!-- lamp -->
+    <circle cx="890" cy="1150" r="260" fill="url(#lampGlow)"/>
+    <rect x="882" y="1120" width="16" height="300" fill="#151a3a"/>
+    <path d="M820 1120 L960 1120 L925 1040 L855 1040 Z" fill="#ffcf7a"/>
+    <!-- picture frame -->
+    <rect x="520" y="700" width="230" height="170" rx="10" fill="#1a2058" stroke="#c9a66b" stroke-width="10"/>
+    <path d="M540 850 L600 780 L650 830 L690 790 L735 850 Z" fill="#3f4fa8"/>
+    <!-- AC unit -->
+    <g id="ac">
+      <rect x="280" y="330" width="520" height="170" rx="36" fill="url(#acBody)"/>
+      <rect x="280" y="450" width="520" height="50" rx="20" fill="#cfd8e6"/>
+      <rect x="320" y="466" width="440" height="18" rx="9" fill="#2d3850"/>
+      <circle id="led" cx="745" cy="372" r="8" fill="#555"/>
+      <rect x="280" y="330" width="520" height="170" rx="36" fill="none" stroke="#b9c5d8" stroke-width="3"/>
+    </g>
+    <!-- dirty air -->
+    <g id="dust"></g>
+    <!-- fresh air -->
+    <g id="freshAir" opacity="0">
+      <path d="M380 520 C420 700 300 820 360 1000" stroke="url(#fresh)" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M540 520 C580 720 470 860 540 1060" stroke="url(#fresh)" stroke-width="16" fill="none" stroke-linecap="round"/>
+      <path d="M700 520 C740 700 640 840 700 1000" stroke="url(#fresh)" stroke-width="14" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="sparkles"></g>
+    <!-- sofa + family -->
+    <g id="family" transform="translate(0 0)">
+      <rect x="150" y="1290" width="780" height="200" rx="60" fill="#c0475e"/>
+      <rect x="120" y="1230" width="120" height="270" rx="50" fill="#a83a50"/>
+      <rect x="840" y="1230" width="120" height="270" rx="50" fill="#a83a50"/>
+      <rect x="190" y="1180" width="700" height="150" rx="60" fill="#d6576f"/>
+      <!-- parent -->
+      <g id="parent">
+        <rect x="300" y="1060" width="170" height="260" rx="80" fill="#3c7dd9"/>
+        <circle cx="385" cy="990" r="78" fill="#e9b38f"/>
+        <path d="M307 980 Q310 900 385 905 Q465 905 462 985 Q440 945 385 945 Q330 945 307 980 Z" fill="#3b2518"/>
+        <circle cx="360" cy="995" r="7" fill="#2a1a10"/><circle cx="410" cy="995" r="7" fill="#2a1a10"/>
+        <path id="parentMouth" d="M365 1030 Q385 1036 405 1030" stroke="#7a3a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </g>
+      <!-- child -->
+      <g id="child">
+        <rect x="560" y="1130" width="140" height="200" rx="66" fill="#f2a23a"/>
+        <g id="childHead">
+          <circle cx="630" cy="1065" r="68" fill="#f0c19f"/>
+          <path d="M565 1050 Q570 985 630 988 Q694 988 696 1052 Q675 1020 630 1022 Q585 1022 565 1050 Z" fill="#6b3f22"/>
+          <g id="eyesOpen"><circle cx="608" cy="1068" r="6.5" fill="#2a1a10"/><circle cx="652" cy="1068" r="6.5" fill="#2a1a10"/></g>
+          <g id="eyesShut" opacity="0" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"><path d="M598 1068 l18 0"/><path d="M642 1068 l18 0"/></g>
+          <ellipse id="childMouthO" cx="630" cy="1100" rx="11" ry="14" fill="#7a2a2a" opacity="0"/>
+          <path id="childSmile" d="M612 1096 Q630 1114 648 1096" stroke="#7a2a2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="598" cy="1092" r="10" fill="#ff8c8c" opacity=".45"/><circle cx="662" cy="1092" r="10" fill="#ff8c8c" opacity=".45"/>
+        </g>
+        <path id="childHand" d="M590 1160 Q560 1110 600 1100" stroke="#f0c19f" stroke-width="26" stroke-linecap="round" fill="none" opacity="0"/>
+      </g>
+      <g id="sneeze" opacity="0">
+        <rect x="690" y="930" width="280" height="110" rx="55" fill="#fff"/>
+        <path d="M720 1030 L700 1070 L750 1035 Z" fill="#fff"/>
+        <text x="830" y="1005" text-anchor="middle" font-family="H" font-weight="900" font-size="58" fill="#0a2a62">אַפְּצִ'י!</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== INSIDE THE AC (zoom scene) ===== -->
+  <g id="insideScene" opacity="0">
+    <rect width="1080" height="1920" fill="url(#inside)"/>
+    <g id="fins"></g>
+    <g id="mold"></g>
+    <g id="bugs"></g>
+    <g id="spores"></g>
+    <!-- cleaning -->
+    <g id="nozzle" transform="translate(1180 900)">
+      <rect x="0" y="-26" width="300" height="52" rx="18" fill="#c9a227"/>
+      <rect x="-40" y="-18" width="60" height="36" rx="10" fill="#8f7417"/>
+      <rect x="290" y="-40" width="60" height="80" rx="14" fill="#1d3557"/>
+    </g>
+    <rect id="jet" x="-1200" y="0" width="420" height="1920" fill="url(#jet)" opacity="0"/>
+    <g id="pops"></g>
+    <g id="shine" opacity="0"></g>
+  </g>
+</svg>
+
+<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)"></div>
+<div class="cap" id="c1">מדליקים את המזגן<br><em>אחרי חודשים בלי ניקוי?</em></div>
+<div class="cap" id="c2">בפנים מצטברים<br><em>אבק, עובש וחיידקים</em></div>
+<div class="cap" id="c3">וכל מה שבפנים<br><em>נושב לתוך הבית</em></div>
+<div class="cap clean" id="c4">ניקוי וחיטוי יסודי<br><em>עד הפינה האחרונה</em></div>
+<div class="cap clean" id="c5">אוויר נקי ורענן<br><em>לכל המשפחה</em></div>
+
+<div class="end" id="end">
+  <img class="logo" src="../../brand/logo-transparent.png" alt="">
+  <h2>ניקוי וחיטוי מזגנים<br><span>מקצועי, נקי ומסודר</span></h2>
+  <div class="card">
+    <div class="from">החל מ-</div>
+    <div class="price">169<small>₪</small></div>
+    <div class="unit">למזגן</div>
+    <div class="tag">בהזמנת 2 מזגנים ומעלה</div>
+  </div>
+  <div class="cta">שלחו הודעה בוואטסאפ</div>
+  <div class="foot">מקריית גת עד חדרה, כולל ירושלים</div>
+</div>
+
+<script src="../../../.claude/skills/hebrew-video-ads/vendor/gsap-3.15.1.min.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+const $ = (s) => document.querySelector(s);
+
+// rain on the window
+const rain = $('.rain'); for (let i = 0; i < 14; i++) { const x = 15 + rnd() * 270, y = rnd() * 330; el('line', { x1: x, y1: y, x2: x - 8, y2: y + 26 }, rain); }
+// dust particles (room)
+const dust = $('#dust'), dustDots = [];
+for (let i = 0; i < 70; i++) { const c = el('circle', { cx: 340 + rnd() * 400, cy: 500, r: 3 + rnd() * 7, fill: rnd() > .5 ? '#9aa07a' : '#8f8a7c', opacity: 0 }, dust); dustDots.push(c); }
+// fins (inside)
+const fins = $('#fins'); for (let i = 0; i < 26; i++) { el('rect', { x: 30 + i * 40, y: 240, width: 14, height: 1440, rx: 6, fill: '#6f7769', class: 'fin' }, fins); }
+// mold patches
+const mold = $('#mold'), moldBlobs = [];
+const spots = [[220, 520], [760, 610], [430, 900], [880, 1050], [180, 1180], [620, 1300], [350, 1500], [840, 1480], [560, 640]];
+spots.forEach(([x, y], k) => { const g = el('g', { transform: `translate(${x} ${y})` }, mold); const inner = el('g', {}, g);
+  for (let i = 0; i < 9; i++) { const a = rnd() * Math.PI * 2, d = rnd() * 70; el('circle', { cx: Math.cos(a) * d, cy: Math.sin(a) * d, r: 26 + rnd() * 48, fill: i % 3 ? '#2f4a2a' : '#1f3320', opacity: .92 }, inner); }
+  for (let i = 0; i < 6; i++) { const a = rnd() * Math.PI * 2, d = rnd() * 80; el('circle', { cx: Math.cos(a) * d, cy: Math.sin(a) * d, r: 6 + rnd() * 10, fill: '#5a7a3c' }, inner); }
+  moldBlobs.push(inner); });
+// bacteria characters
+const bugsG = $('#bugs'), bugs = [];
+const bpos = [[300, 560, 'bug'], [700, 760, 'bug2'], [520, 1000, 'bug'], [250, 1250, 'bug2'], [820, 1250, 'bug'], [480, 1460, 'bug2'], [800, 520, 'bug2'], [600, 1620, 'bug']];
+bpos.forEach(([x, y, id], k) => { const g = el('g', { transform: `translate(${x} ${y})` }, bugsG); const u = el('use', { href: '#' + id }, g); u.setAttribute('transform', `scale(${1.3 + rnd() * .6})`); bugs.push(g); });
+// spores
+const sporesG = $('#spores'), spores = [];
+for (let i = 0; i < 40; i++) { const c = el('circle', { cx: 100 + rnd() * 880, cy: 300 + rnd() * 1400, r: 4 + rnd() * 6, fill: '#c9d6a0', opacity: 0 }, sporesG); spores.push(c); }
+// pop bursts + shine
+const popsG = $('#pops'); const bursts = bugs.map((b) => { const t = b.getAttribute('transform'); const g = el('g', { transform: t, opacity: 0 }, popsG);
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; el('line', { x1: Math.cos(a) * 30, y1: Math.sin(a) * 30, x2: Math.cos(a) * 70, y2: Math.sin(a) * 70, stroke: '#e9fdff', 'stroke-width': 8, 'stroke-linecap': 'round' }, g); } return g; });
+const shine = $('#shine'); for (let i = 0; i < 14; i++) { const x = 80 + rnd() * 920, y = 300 + rnd() * 1400, s = 18 + rnd() * 26;
+  el('path', { d: `M${x} ${y - s} L${x + s * .25} ${y - s * .25} L${x + s} ${y} L${x + s * .25} ${y + s * .25} L${x} ${y + s} L${x - s * .25} ${y + s * .25} L${x - s} ${y} L${x - s * .25} ${y - s * .25} Z`, fill: '#e9fdff', filter: 'url(#glow)' }, shine); }
+const sparkG = $('#sparkles'); for (let i = 0; i < 18; i++) { const x = 330 + rnd() * 420, y = 560 + rnd() * 600, s = 8 + rnd() * 10;
+  el('path', { d: `M${x} ${y - s} L${x + s * .3} ${y} L${x} ${y + s} L${x - s * .3} ${y} Z`, fill: '#bff6ff', opacity: 0 }, sparkG); }
+
+// ===== TIMELINE =====
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+const cap = (id, at, out) => { tl.fromTo(id, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .45 }, at); tl.to(id, { opacity: 0, y: -30, duration: .35, ease: 'power2.in' }, out); };
+
+// Scene 1: room, AC turns on, dust starts
+const cam = { s: 1.08 }; const camEl = document.querySelector('#cam');
+const applyCam = () => camEl.setAttribute('transform', `translate(540 415) scale(${cam.s}) translate(-540 -415)`); applyCam();
+tl.fromTo(cam, { s: 1.08 }, { s: 1, duration: 2.6, ease: 'sine.out', onUpdate: applyCam }, 0);
+cap('#c1', .2, 2.5);
+tl.to('#led', { attr: { fill: '#3ee07a' }, duration: .15 }, .9);
+tl.fromTo('#ac rect:nth-child(3)', { attr: { height: 18 } }, { attr: { height: 26 }, duration: .4 }, .95);
+dustDots.forEach((d, i) => { const x0 = +d.getAttribute('cx'); tl.fromTo(d, { attr: { cy: 500, cx: x0 }, opacity: 0 }, { attr: { cy: 900 + rnd() * 500, cx: x0 + (rnd() - .5) * 360 }, opacity: .85, duration: 3.2 + rnd() * 1.5, ease: 'none' }, 1.0 + i * .025); });
+
+// Scene 2: zoom into the AC → inside
+tl.fromTo(cam, { s: 1 }, { s: 6, duration: .9, ease: 'power3.in', onUpdate: applyCam, immediateRender: false }, 2.6);
+tl.to('#insideScene', { opacity: 1, duration: .35 }, 3.2);
+tl.to('#cam', { opacity: 0, duration: .2 }, 3.5);
+moldBlobs.forEach((m, i) => tl.fromTo(m, { scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 1.2, ease: 'back.out(1.3)' }, 3.4 + i * .1));
+bugs.forEach((b, i) => { tl.from(b, { scale: 0, rotation: -40, transformOrigin: 'center', duration: .5, ease: 'back.out(2.5)' }, 3.8 + i * .12);
+  tl.to(b, { y: '+=' + (14 + rnd() * 16), rotation: (rnd() - .5) * 20, duration: .6, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 4.3 + i * .05); });
+spores.forEach((s, i) => tl.to(s, { opacity: .8, attr: { cy: +s.getAttribute('cy') - 120 - rnd() * 200 }, duration: 2.4, ease: 'none' }, 3.6 + rnd() * .8));
+cap('#c2', 3.7, 6.2);
+
+// Scene 3: back to the room, particles reach the family, child sneezes
+tl.to('#cam', { opacity: 1, duration: .01 }, 6.3);
+tl.to('#insideScene', { opacity: 0, duration: .4 }, 6.3);
+tl.fromTo(cam, { s: 2.2 }, { s: 1, duration: .8, ease: 'power3.out', onUpdate: applyCam, immediateRender: false }, 6.3);
+dustDots.forEach((d, i) => tl.to(d, { attr: { cx: 520 + (rnd() - .5) * 340, cy: 1000 + rnd() * 160 }, opacity: .9, duration: 1.4, ease: 'sine.inOut' }, 6.5 + i * .006));
+cap('#c3', 6.5, 9.0);
+tl.to('#eyesOpen', { opacity: 0, duration: .05 }, 7.6); tl.to('#eyesShut', { opacity: 1, duration: .05 }, 7.6);
+tl.to('#childSmile', { opacity: 0, duration: .05 }, 7.6); tl.to('#childMouthO', { opacity: 1, duration: .05 }, 7.6);
+tl.to('#childHand', { opacity: 1, duration: .1 }, 7.6);
+tl.to('#childHead', { y: -18, rotation: -8, svgOrigin: '630 1120', duration: .25, ease: 'power2.out' }, 7.6);
+tl.to('#childHead', { y: 14, rotation: 10, duration: .18, ease: 'power4.in' }, 7.85);
+tl.fromTo('#sneeze', { opacity: 0, scale: .4, svgOrigin: '720 1050' }, { opacity: 1, scale: 1, duration: .3, ease: 'back.out(2.5)' }, 7.95);
+tl.to('#parentMouth', { attr: { d: 'M368 1036 Q385 1024 402 1036' }, duration: .2 }, 8.0);
+tl.to('#sneeze', { opacity: 0, duration: .3 }, 8.9);
+
+// Scene 4: inside again — the cleaning
+tl.to('#insideScene', { opacity: 1, duration: .35 }, 9.0);
+tl.to('#cam', { opacity: 0, duration: .2 }, 9.2);
+spores.forEach((s) => tl.set(s, { opacity: .8 }, 9.0));
+cap('#c4', 9.2, 12.0);
+tl.to('#nozzle', { x: -180, duration: .5, ease: 'power3.out' }, 9.3);
+tl.fromTo('#jet', { attr: { x: 1200 }, opacity: 0 }, { immediateRender: false, attr: { x: -500 }, opacity: 1, duration: 1.8, ease: 'power1.inOut' }, 9.6);
+tl.to('#nozzle', { y: '-=520', duration: .6, yoyo: true, repeat: 2, ease: 'sine.inOut' }, 9.6);
+// right-to-left sweep: things vanish as the jet passes their x
+const passT = (x) => 9.6 + (1 - (x + 200) / 1400) * 1.8;
+bugs.forEach((b, i) => { const x = bpos[i][0], t = passT(x);
+  tl.to(b, { scale: 0, rotation: 90, transformOrigin: 'center', duration: .22, ease: 'back.in(2)' }, t);
+  tl.fromTo(bursts[i], { opacity: 1, scale: .3, transformOrigin: 'center' }, { opacity: 0, scale: 1.4, duration: .4 }, t + .1); });
+moldBlobs.forEach((m, i) => tl.to(m, { scale: 0, opacity: 0, duration: .35, ease: 'power2.in' }, passT(spots[i][0])));
+spores.forEach((s) => tl.to(s, { opacity: 0, duration: .2 }, passT(+s.getAttribute('cx'))));
+tl.to('.fin', { attr: { fill: '#c9d4dc' }, duration: .6, stagger: { each: .03, from: 'end' } }, 9.8);
+tl.to('#insideScene rect:first-child', { fill: '#1d3a52', duration: .8 }, 10.6);
+tl.to('#shine', { opacity: 1, duration: .3 }, 11.3);
+tl.fromTo('#shine path', { scale: 0, transformOrigin: 'center' }, { scale: 1, duration: .4, stagger: .04, ease: 'back.out(3)' }, 11.3);
+tl.to('#nozzle', { x: 400, duration: .4, ease: 'power2.in' }, 11.5);
+
+// Scene 5: fresh air, happy family
+tl.to('#cam', { opacity: 1, duration: .01 }, 12.0);
+tl.to('#insideScene', { opacity: 0, duration: .4 }, 12.0);
+dustDots.forEach((d) => tl.set(d, { opacity: 0 }, 12.0));
+tl.set('#sneeze', { opacity: 0 }, 12.0);
+tl.set(['#eyesShut', '#childMouthO', '#childHand'], { opacity: 0 }, 12.0);
+tl.set(['#eyesOpen', '#childSmile'], { opacity: 1 }, 12.0);
+tl.set('#childHead', { y: 0, rotation: 0 }, 12.0);
+tl.set('#parentMouth', { attr: { d: 'M362 1028 Q385 1046 408 1028' } }, 12.0);
+tl.fromTo(cam, { s: 1.6 }, { s: 1, duration: .8, ease: 'power3.out', onUpdate: applyCam, immediateRender: false }, 12.0);
+tl.to('#freshAir', { opacity: 1, duration: .5 }, 12.3);
+tl.fromTo('#freshAir path', { strokeDasharray: 900, strokeDashoffset: 900 }, { strokeDashoffset: 0, duration: 1.2, stagger: .12, ease: 'sine.out' }, 12.3);
+tl.to('#sparkles path', { opacity: 1, duration: .3, stagger: .03 }, 12.6);
+tl.to('#sparkles path', { y: 60, duration: 1.6, ease: 'none' }, 12.6);
+tl.to('#childHead', { y: -10, duration: .3, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 12.9);
+cap('#c5', 12.4, 14.6);
+
+// End card
+tl.to('#end', { opacity: 1, duration: .45 }, 14.8);
+tl.from('#end .logo', { y: -100, opacity: 0, duration: .5, ease: 'back.out(2)' }, 15.0);
+tl.from('#end h2', { y: 50, opacity: 0, duration: .5 }, 15.15);
+tl.from('#end .card', { y: 500, opacity: 0, duration: .7, ease: 'back.out(1.3)' }, 15.4);
+tl.from('#end .card .price', { scale: .3, duration: .5, ease: 'back.out(2.6)' }, 15.8);
+tl.from('#end .card .tag', { opacity: 0, y: 20, duration: .3 }, 16.1);
+tl.from('#end .cta', { y: 220, opacity: 0, duration: .5, ease: 'back.out(1.6)' }, 16.3);
+tl.from('#end .foot', { opacity: 0, duration: .4 }, 16.6);
+tl.to('#end .cta', { scale: 1.07, duration: .35, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 16.9);
+tl.to({}, { duration: .5 });
+window.tl = tl;
+</script>
+</body>
+</html>
