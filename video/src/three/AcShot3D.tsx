@@ -100,7 +100,7 @@ const Room: React.FC<{ t: number }> = ({ t }) => {
         <meshStandardMaterial map={tex.wall} roughness={0.95} color="#8a8790" />
       </mesh>
       <mesh geometry={body} position={[0, 0.02, 0]}>
-        <meshPhysicalMaterial color="#cfd5db" roughness={0.38} clearcoat={0.8} clearcoatRoughness={0.25} />
+        <meshPhysicalMaterial color="#f4f6f8" roughness={0.32} clearcoat={0.8} clearcoatRoughness={0.25} />
       </mesh>
       {/* vent slot + louver */}
       <mesh position={[0, -0.115, 0.133]}>
@@ -121,7 +121,7 @@ const Room: React.FC<{ t: number }> = ({ t }) => {
         <coneGeometry args={[0.55, 2.6, 48, 1, true]} />
         <meshBasicMaterial map={tex.beam} transparent depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} opacity={0.55} />
       </mesh>
-      <spotLight position={[-1.4, 1.6, 1.0]} angle={0.45} penumbra={0.8} intensity={16} color="#ffe2b8" />
+      <spotLight position={[-1.4, 1.6, 1.0]} angle={0.45} penumbra={0.8} intensity={38} color="#ffe2b8" />
       <pointLight position={[1.2, -0.4, 1.2]} intensity={2.2} color="#5c7cff" />
       <points geometry={dust.geo}>
         <pointsMaterial map={tex.dot} size={0.018} sizeAttenuation transparent depthWrite={false} blending={THREE.AdditiveBlending} color="#e8dcc4" opacity={0.9} />
@@ -154,11 +154,11 @@ const Inside: React.FC<{ t: number; wash: number }> = ({ t, wash }) => {
   // water particles from a nozzle that tracks the jet
   const water = useMemo(() => ({ geo: new THREE.BufferGeometry(), n: 2600, seed: Float32Array.from({ length: 2600 }, rng(5)) }), []);
   const wp = useMemo(() => new Float32Array(water.n * 3), [water]);
-  const nozzle = new THREE.Vector3(jetX + 0.12, 0.34, 0.1);
+  const nozzle = new THREE.Vector3(jetX + 0.22, 0.22, 0.2);
   for (let i = 0; i < water.n; i++) {
     const s = water.seed[i];
     const age = ((t * 1.9 + s * 7) % 1) * 0.55;
-    const dir = new THREE.Vector3(-0.25 + (s - 0.5) * 0.2, -0.75 + ((s * 13) % 1 - 0.5) * 0.3, -0.3 + ((s * 7) % 1 - 0.5) * 0.15);
+    const dir = new THREE.Vector3(-0.5 + (s - 0.5) * 0.22, -0.45 + ((s * 13) % 1 - 0.5) * 0.35, -0.55 + ((s * 7) % 1 - 0.5) * 0.15);
     const on = wash > 0.001 && wash < 0.999 ? 1 : 0;
     wp[i * 3] = nozzle.x + dir.x * age * 1.6 * on; wp[i * 3 + 1] = nozzle.y + dir.y * age * 1.6 - age * age * 0.9; wp[i * 3 + 2] = nozzle.z + dir.z * age * 1.6;
     if (!on) wp[i * 3 + 1] = -99;
@@ -168,7 +168,7 @@ const Inside: React.FC<{ t: number; wash: number }> = ({ t, wash }) => {
   return (
     <group>
       <color attach="background" args={["#05070b"]} />
-      <fog attach="fog" args={["#05070b", 0.3, 1.6]} />
+      <fog attach="fog" args={["#05070b", 0.25, 1.3]} />
       <primitive object={fins} />
       <primitive object={coat} />
       <mesh position={[0, 0, -0.12]}>
@@ -188,8 +188,6 @@ const Inside: React.FC<{ t: number; wash: number }> = ({ t, wash }) => {
       <pointLight position={[nozzle.x - 0.1, nozzle.y, nozzle.z]} intensity={wash > 0 && wash < 1 ? 2.5 : 0} distance={0.6} color="#bfe9ff" />
       <pointLight position={[0.8, 0.6, 0.6]} intensity={1.4} color="#9fc6ff" />
       <spotLight position={[-0.6, 0.9, 0.9]} angle={0.6} penumbra={0.9} intensity={10} color="#ffe6c4" />
-      <pointLight position={[0.2, 0.1, -0.09]} intensity={5} distance={1.4} color="#7fd8ff" />
-      <pointLight position={[1.1, 0.5, 0.2]} intensity={4} distance={1.6} color="#ffffff" />
     </group>
   );
 };
@@ -199,19 +197,19 @@ export const AcShot3D: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
   const t = frame / fps;
-  const CUT = 2.0; // seconds: room → inside
+  const CUT = 2.4; // seconds: room → inside
   const inside = t >= CUT;
   // camera paths
   let pos: THREE.Vector3, look: THREE.Vector3, fov = 38;
   if (!inside) {
     const p = interpolate(t, [0, CUT], [0, 1], { ...clamp, easing: ease });
-    pos = new THREE.Vector3(interpolate(p, [0, 1], [0.9, 0.05]), interpolate(p, [0, 1], [-0.45, -0.2]), interpolate(p, [0, 1], [4.4, 0.7]));
+    pos = new THREE.Vector3(interpolate(p, [0, 1], [0.7, 0.0]), interpolate(p, [0, 1], [-0.35, -0.115]), interpolate(p, [0, 1], [4.4, 0.16]));
     look = new THREE.Vector3(interpolate(p, [0, 1], [-0.05, 0]), interpolate(p, [0, 1], [-0.05, -0.115]), 0);
     fov = interpolate(p, [0, 1], [34, 62]);
   } else {
     const q = (t - CUT) / ((durationInFrames / fps) - CUT);
-    pos = new THREE.Vector3(interpolate(q, [0, 1], [0.98, 0.7]), interpolate(q, [0, 1], [0.04, -0.02]), interpolate(q, [0, 1], [0.15, 0.12]));
-    look = new THREE.Vector3(interpolate(q, [0, 1], [-0.5, -0.7]), -0.05, -0.06);
+    pos = new THREE.Vector3(interpolate(q, [0, 1], [0.62, -0.1]), interpolate(q, [0, 1], [0.16, 0.05]), interpolate(q, [0, 1], [0.24, 0.2]));
+    look = new THREE.Vector3(interpolate(q, [0, 1], [-0.35, -0.9]), -0.06, -0.02);
     fov = 42;
   }
   const wash = interpolate(t, [3.3, 5.0], [0, 1], { ...clamp, easing: ease });
