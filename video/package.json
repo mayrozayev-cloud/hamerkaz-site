@@ -9,8 +9,12 @@
   },
   "private": true,
   "dependencies": {
+    "@remotion/bundler": "4.0.548",
     "@remotion/cli": "4.0.548",
     "@remotion/fonts": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/transitions": "4.0.548",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.548"
@@ -27,7 +31,10 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "produce": "NODE_USE_ENV_PROXY=1 node scripts/produce.mjs",
+    "audio-lib": "bash scripts/make-audio-library.sh",
+    "transcribe": "python3 scripts/transcribe.py"
   },
   "allowScripts": {
     "esbuild": false

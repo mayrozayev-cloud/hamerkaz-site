@@ -1,54 +1,53 @@
-# Remotion video
+# מפעל סרטוני הפרסום, המרכז למיזוג וחיטוי
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+מערכת אוטומטית שמקבלת **בריף** (טקסט, מחירים, צילומי שטח ולוגו) ומפיקה ממנו סרטוני פרסום מוכנים למטא ולטיקטוק. לכל גרסת מסר יוצאים 3 אורכים (15/25/30 שניות) × 3 פורמטים (9:16, 4:5, 1:1). כל קובץ עובר בקרת איכות אוטומטית.
 
-Welcome to your Remotion project!
-
-## Commands
-
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+## איך מפיקים סרטונים
+1. שמים את חומרי הגלם:
+   - סרטונים: `public/footage/`
+   - תמונות לפני/אחרי: `public/images/`
+   - לוגו: `public/logo.png`
+2. מעתיקים בריף קיים, למשל `briefs/hamerkaz-wall-units.json`, וממלאים:
+   - `service`, `area`: השירות ואזור השירות
+   - `offer`: מחיר, יחידה והערה. המחיר חייב להיות המחיר הסופי ללקוח
+   - `benefits`: 3–4 יתרונות קצרים
+   - `cta`: כותרת הסיום וטקסט הכפתור
+   - `highlights`: מילים שיודגשו בכתוביות
+   - `footage`: קטעים לפי תפקיד (problem, open, filter, wash, spray, talk), עם שניית התחלה. אם יש כתוביות צרובות בתחתית הצילום, מוסיפים `zoom`/`originY` כדי לחתוך אותן
+   - `beforeAfter`: זוג תמונות אמיתיות, אחרת `null`
+   - `variants`: כל גרסה היא זווית מסר אחרת, עם הוק משלה ושורת קריינות לכל סצנה
+3. מריצים:
+```bash
+NODE_USE_ENV_PROXY=1 node scripts/produce.mjs briefs/hamerkaz-wall-units.json
 ```
+   אפשר לצמצם עם `--variants heat --lengths 15,25 --formats 9x16`.
+4. התוצאה נשמרת ב-`out/<brief>/<variant>/*.mp4`. ליד כל סרטון יש גיליון פריימים (`*.sheet.jpg`), ובתיקייה יש דוח QA (`qa-report.json`).
 
-**Start Preview**
+## מבנה הסרטון (נבנה אוטומטית לפי אורך)
+| אורך | סצנות |
+|---|---|
+| 15 שניות | הוק → בעיה → תהליך (punch-in) → מחיר → הנעה לפעולה |
+| 25 שניות | הוק → בעיה → תהליך → הוכחה (מסך מפוצל או לפני/אחרי) → יתרונות → מחיר → הנעה לפעולה |
+| 30 שניות | כמו 25, ועוד שוט תהליך נוסף ויתרון רביעי |
 
-```console
-npm run dev
-```
+## ספריית הרכיבים (`src/lib/`)
+- `kit.tsx`: טקסט קינטי מילה־במילה בעברית, מעבר zoom-blur ו-whip בין סצנות, פס כותרת, הבזק, פריסה שמתאימה את עצמה לכל פורמט עם אזורים בטוחים לממשק הרילס.
+- `scenes.tsx`: הוק, צילום שטח עם תנועת מצלמה (push / pan / punch-in), מסך מפוצל, סליידר לפני/אחרי, רשימת יתרונות, מחיר עם ספירה ופיצוץ, הנעה לפעולה עם כפתור פועם וברק.
+- `overlays.tsx`: כתוביות דינמיות מימין לשמאל עם הדגשת מילים, פס התקדמות, לוגו בפינה, מיקס אודיו (מוזיקה שיורדת מתחת לקריינות, ואפקטים בכל מעבר, במחיר וברשימה).
+- `public/sfx`, `public/music`: אפקטים ומוזיקה שנוצרו כאן בקוד (`scripts/make-audio-library.sh`), ולכן בלי בעיית זכויות.
 
-**Render video**
+## בקרת איכות אוטומטית (לכל קובץ)
+- רזולוציה ואורך מדויקים
+- קיום ערוץ אודיו
+- עוצמה מנורמלת ל-−14 LUFS, השיא חייב להיות מתחת ל-−1 dBTP
+- אין קטעים שחורים
+- גיליון פריימים לבדיקה ויזואלית
 
-```console
-npx remotion render
-```
+## חיבורים חיצוניים
+| שירות | מצב | מה צריך |
+|---|---|---|
+| **ElevenLabs** (קריינות בעברית עם תזמון מילים) | הקוד מוכן ומחובר. מופעל אוטומטית כשיש גישה | מפתח API שנשמר כ-network secret של הסביבה (host `api.elevenlabs.io`, header `xi-api-key`), ו-`voice.id` של קול עברי בבריף |
+| **Whisper** (תמלול צילומי שטח) | `faster-whisper` מותקן, `scripts/transcribe.py` מוכן | לאשר את `huggingface.co` ברשת של הסביבה, או להעלות תיקיית מודל ל-`models/whisper` |
+| **Remotion** | 4.0.548, עובד | רישיון חברה אם בעסק יותר מ-3 עובדים |
 
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+בלי קריינות, הסרטון נבנה כ"סרטון כתוביות": הכתוביות מתוזמנות לפי קצב קריאה. רוב הצפייה ברשתות היא בלי סאונד, אז זה עובד גם ככה. כשיש ElevenLabs, הכתוביות מסונכרנות למילה המדויקת בקריינות, וכל שורת קריינות מתחילה בתחילת הסצנה שלה.

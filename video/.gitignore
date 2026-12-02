@@ -9,3 +9,6 @@ out
 # large source footage, keep out of git
 public/job*.mp4
 out/
+public/footage/
+public/vo/
+models/

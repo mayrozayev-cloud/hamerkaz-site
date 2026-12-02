@@ -1,0 +1,153 @@
+{
+  "name": "hamerkaz-wall-units",
+  "brand": {
+    "name": "המרכז למיזוג וחיטוי",
+    "logo": "logo.png",
+    "colors": {
+      "primary": "#0a2a62",
+      "deep": "#061a40",
+      "accent": "#2cc3b5",
+      "accentInk": "#062f2c",
+      "highlight": "#ffd166",
+      "warm": "#d6541c"
+    },
+    "font": {
+      "family": "Heebo",
+      "files": [
+        {
+          "weight": "900",
+          "file": "heebo-900-merged.ttf"
+        },
+        {
+          "weight": "800",
+          "file": "heebo-800-merged.ttf"
+        }
+      ]
+    }
+  },
+  "service": "ניקוי וחיטוי מזגנים עיליים",
+  "area": "מקריית גת עד חדרה, כולל ירושלים",
+  "offer": {
+    "title": "מחיר סגור, בלי הפתעות",
+    "from": "החל מ-",
+    "amount": 169,
+    "currency": "₪",
+    "unit": "למזגן",
+    "note": "בהזמנת 2 מזגנים ומעלה"
+  },
+  "benefits": [
+    "שטיפה וחיטוי יסודיים",
+    "כיסוי מגן, בלי לכלוך בבית",
+    "מועד כבר השבוע",
+    "מחיר סגור מראש"
+  ],
+  "cta": {
+    "title": "שלחו הודעה, נקבע מועד עוד השבוע",
+    "button": "שלחו הודעה בוואטסאפ"
+  },
+  "highlights": [
+    "חימום",
+    "אבק",
+    "עובש",
+    "לכלוך",
+    "נקי",
+    "השבוע",
+    "169",
+    "₪169",
+    "חיטוי"
+  ],
+  "footage": {
+    "problem": {
+      "src": "footage/wall2.mp4",
+      "from": 4.0,
+      "zoom": 1.38,
+      "originY": 0.08
+    },
+    "open": {
+      "src": "footage/wall1.mp4",
+      "from": 3.5,
+      "zoom": 1.38,
+      "originY": 0.08
+    },
+    "filter": {
+      "src": "footage/wall2.mp4",
+      "from": 7.6,
+      "zoom": 1.38,
+      "originY": 0.08
+    },
+    "wash": {
+      "src": "footage/wall1.mp4",
+      "from": 9.6,
+      "zoom": 1.38,
+      "originY": 0.08
+    },
+    "spray": {
+      "src": "footage/wall1.mp4",
+      "from": 11.8,
+      "zoom": 1.38,
+      "originY": 0.08
+    },
+    "talk": {
+      "src": "footage/wall2.mp4",
+      "from": 8.4,
+      "zoom": 1.38,
+      "originY": 0.08
+    }
+  },
+  "beforeAfter": null,
+  "music": "music/bed-drive.wav",
+  "voice": {
+    "id": "",
+    "model": "eleven_v3",
+    "stability": 0.5,
+    "similarity": 0.8,
+    "style": 0.35
+  },
+  "variants": [
+    {
+      "id": "heat",
+      "hook": {
+        "headline": "מדליקים חימום?",
+        "sub": "רגע לפני, תבדקו מה יוצא מהמזגן"
+      },
+      "lines": {
+        "problem": "כל הקיץ המזגן אסף אבק ולכלוך.",
+        "process": "אנחנו פותחים, שוטפים ומחטאים, עד הפינה האחרונה.",
+        "proof": "בלי ריח, ובלי לכלוך בבית.",
+        "benefits": "עבודה נקייה, מחיר סגור, ומועד כבר השבוע.",
+        "price": "החל מ-169 שקל למזגן.",
+        "cta": "שלחו הודעה עכשיו."
+      }
+    },
+    {
+      "id": "question",
+      "hook": {
+        "headline": "מתי ניקיתם את המזגן?",
+        "sub": "אם התשובה היא ״לא זוכר״, הגיע הזמן"
+      },
+      "lines": {
+        "problem": "בתוך המזגן מצטברים אבק ועובש.",
+        "process": "פירוק, שטיפה בלחץ וחיטוי מלא.",
+        "proof": "וככה זה נראה אחרי.",
+        "benefits": "כיסוי מגן, עבודה נקייה, ומחיר סגור מראש.",
+        "price": "רק 169 שקל למזגן.",
+        "cta": "שלחו הודעה, ונקבע עוד השבוע."
+      }
+    },
+    {
+      "id": "noqueue",
+      "hook": {
+        "headline": "בקיץ מחכים שבועות.",
+        "sub": "עכשיו? מועד כבר השבוע"
+      },
+      "lines": {
+        "problem": "מנקים עכשיו, לפני העומס.",
+        "process": "שטיפה יסודית וחיטוי, עם כיסוי מגן על הקיר.",
+        "proof": "המזגן נקי, והבית נשאר נקי.",
+        "benefits": "מקצועי, מסודר, ובמחיר סגור.",
+        "price": "החל מ-169 שקל למזגן.",
+        "cta": "שלחו הודעה עכשיו."
+      }
+    }
+  ]
+}

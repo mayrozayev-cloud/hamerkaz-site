@@ -1,0 +1,234 @@
+{
+ "brand": {
+  "name": "המרכז למיזוג וחיטוי",
+  "logo": "logo.png",
+  "colors": {
+   "primary": "#0a2a62",
+   "deep": "#061a40",
+   "accent": "#2cc3b5",
+   "accentInk": "#062f2c",
+   "highlight": "#ffd166",
+   "warm": "#d6541c"
+  },
+  "font": {
+   "family": "Heebo",
+   "files": [
+    {
+     "weight": "900",
+     "file": "heebo-900-merged.ttf"
+    },
+    {
+     "weight": "800",
+     "file": "heebo-800-merged.ttf"
+    }
+   ]
+  }
+ },
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "scenes": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "duration": 3,
+   "headline": "מדליקים חימום?",
+   "sub": "רגע לפני, תבדקו מה יוצא מהמזגן",
+   "tone": "warm"
+  },
+  {
+   "id": "problem",
+   "kind": "footage",
+   "duration": 3.6,
+   "clip": {
+    "src": "footage/wall2.mp4",
+    "from": 4,
+    "zoom": 1.38,
+    "originY": 0.08
+   },
+   "motion": "push",
+   "captions": true,
+   "vo": "כל הקיץ המזגן אסף אבק ולכלוך."
+  },
+  {
+   "id": "process",
+   "kind": "footage",
+   "duration": 3.8,
+   "clip": {
+    "src": "footage/wall1.mp4",
+    "from": 9.6,
+    "zoom": 1.38,
+    "originY": 0.08
+   },
+   "motion": "punch",
+   "captions": true,
+   "vo": "אנחנו פותחים, שוטפים ומחטאים, עד הפינה האחרונה.",
+   "sfxIn": "sfx/spray.wav"
+  },
+  {
+   "id": "proof",
+   "kind": "split",
+   "duration": 3.6,
+   "a": {
+    "src": "footage/wall2.mp4",
+    "from": 7.6,
+    "zoom": 1.38,
+    "originY": 0.08
+   },
+   "b": {
+    "src": "footage/wall1.mp4",
+    "from": 11.8,
+    "zoom": 1.38,
+    "originY": 0.08
+   },
+   "captions": true,
+   "vo": "בלי ריח, ובלי לכלוך בבית.",
+   "sfxIn": "sfx/sparkle.wav"
+  },
+  {
+   "id": "benefits",
+   "kind": "benefits",
+   "duration": 4.6,
+   "title": "למה אצלנו",
+   "items": [
+    "שטיפה וחיטוי יסודיים",
+    "כיסוי מגן, בלי לכלוך בבית",
+    "מועד כבר השבוע"
+   ],
+   "footage": {
+    "src": "footage/wall2.mp4",
+    "from": 8.4,
+    "zoom": 1.38,
+    "originY": 0.08
+   },
+   "vo": "עבודה נקייה, מחיר סגור, ומועד כבר השבוע."
+  },
+  {
+   "id": "price",
+   "kind": "price",
+   "duration": 3.6,
+   "title": "מחיר סגור, בלי הפתעות",
+   "from": "החל מ-",
+   "amount": 169,
+   "currency": "₪",
+   "unit": "למזגן",
+   "note": "בהזמנת 2 מזגנים ומעלה",
+   "vo": "החל מ-169 שקל למזגן."
+  },
+  {
+   "id": "cta",
+   "kind": "cta",
+   "duration": 2.8,
+   "title": "שלחו הודעה, נקבע מועד עוד השבוע",
+   "button": "שלחו הודעה בוואטסאפ",
+   "footer": "מקריית גת עד חדרה, כולל ירושלים",
+   "vo": "שלחו הודעה עכשיו."
+  }
+ ],
+ "highlights": [
+  "חימום",
+  "אבק",
+  "עובש",
+  "לכלוך",
+  "נקי",
+  "השבוע",
+  "169",
+  "₪169",
+  "חיטוי"
+ ],
+ "words": [
+  {
+   "text": "כל",
+   "start": 3.25,
+   "end": 3.593
+  },
+  {
+   "text": "הקיץ",
+   "start": 3.623,
+   "end": 4.083
+  },
+  {
+   "text": "המזגן",
+   "start": 4.123,
+   "end": 4.642
+  },
+  {
+   "text": "אסף",
+   "start": 4.687,
+   "end": 5.088
+  },
+  {
+   "text": "אבק",
+   "start": 5.123,
+   "end": 5.525
+  },
+  {
+   "text": "ולכלוך.",
+   "start": 5.56,
+   "end": 6.195
+  },
+  {
+   "text": "אנחנו",
+   "start": 6.85,
+   "end": 7.234
+  },
+  {
+   "text": "פותחים,",
+   "start": 7.267,
+   "end": 7.737
+  },
+  {
+   "text": "שוטפים",
+   "start": 7.778,
+   "end": 8.204
+  },
+  {
+   "text": "ומחטאים,",
+   "start": 8.242,
+   "end": 8.755
+  },
+  {
+   "text": "עד",
+   "start": 8.799,
+   "end": 9.053
+  },
+  {
+   "text": "הפינה",
+   "start": 9.075,
+   "end": 9.459
+  },
+  {
+   "text": "האחרונה.",
+   "start": 9.492,
+   "end": 10.005
+  },
+  {
+   "text": "בלי",
+   "start": 10.65,
+   "end": 11.12
+  },
+  {
+   "text": "ריח,",
+   "start": 11.161,
+   "end": 11.699
+  },
+  {
+   "text": "ובלי",
+   "start": 11.746,
+   "end": 12.285
+  },
+  {
+   "text": "לכלוך",
+   "start": 12.331,
+   "end": 12.938
+  },
+  {
+   "text": "בבית.",
+   "start": 12.991,
+   "end": 13.597
+  }
+ ],
+ "vo": [],
+ "music": "music/bed-drive.wav",
+ "musicVolume": 0.42
+}
