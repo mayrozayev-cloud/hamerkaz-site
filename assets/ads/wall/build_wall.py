@@ -10,7 +10,6 @@ LOGO = os.path.join(HERE, '..', '..', 'brand', 'logo-transparent.png')
 
 NAVY = (10, 42, 98); NAVY2 = (6, 26, 64); TURQ = (44, 195, 181); INK = (6, 47, 44)
 WHITE = (255, 255, 255); ICE = (226, 240, 250); WARM = (255, 122, 47); YEL = (255, 206, 60)
-VAT_NOTE = 'המחיר כולל מע״מ'   # confirm with owner before publishing
 
 def font(p, s): return ImageFont.truetype(p, s, layout_engine=ImageFont.Layout.RAQM)
 
@@ -91,7 +90,7 @@ def bullets(d, W, y, items, size=44, color=WHITE):
         ctext(d, W, y + i * (size + 22), '✓  ' + t if False else t, size, color, F800)
 
 def footer(d, W, H):
-    ctext(d, W, H - 92, 'מקריית גת עד חדרה, כולל ירושלים · ' + VAT_NOTE, 30, (186, 210, 236), F800)
+    ctext(d, W, H - 92, 'מקריית גת עד חדרה, כולל ירושלים', 30, (186, 210, 236), F800)
 
 def make(kind, W, H):
     tall = H > 1500
