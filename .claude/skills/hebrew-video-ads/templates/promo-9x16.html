@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- Template: kinetic Hebrew promo, 1080x1920. Edit the TEXT block, keep window.tl paused. -->
+<style>
+  @font-face { font-family: H; src: url(../fonts/heebo-900-merged.ttf); font-weight: 900; }
+  @font-face { font-family: H; src: url(../fonts/heebo-800-merged.ttf); font-weight: 800; }
+  :root { --navy:#0a2a62; --deep:#061a40; --turq:#2cc3b5; --ink:#062f2c; --yel:#ffce3c; --warm:#d6541c; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: linear-gradient(180deg, var(--navy), var(--deep)); font-family: H, sans-serif; color: #fff; }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+  .logo { position: absolute; top: 70px; left: 50%; width: 170px; transform: translateX(-50%); background:#fff; border-radius: 30px; padding: 18px; }
+  .hook { position: absolute; top: 330px; width: 100%; text-align: center; font-weight: 900; font-size: 104px; line-height: 1.1; }
+  .hook .hl { color: var(--yel); display: inline-block; font-size: 86px; }
+  .sub { position: absolute; top: 640px; width: 100%; text-align: center; font-weight: 800; font-size: 58px; color: var(--turq); }
+  .card { position: absolute; top: 820px; left: 120px; right: 120px; background: #fff; color: var(--navy); border-radius: 56px; padding: 50px 40px 40px; text-align: center; }
+  .card .from { font-weight: 800; font-size: 54px; }
+  .card .price { font-weight: 900; font-size: 210px; line-height: 1; direction: ltr; }
+  .card .price small { font-size: 110px; }
+  .card .unit { font-weight: 800; font-size: 64px; }
+  .card .tag { margin-top: 24px; display: inline-block; background: var(--yel); color: var(--deep); font-weight: 900; font-size: 46px; padding: 12px 40px; border-radius: 40px; }
+  .cta { position: absolute; bottom: 230px; left: 50%; transform: translateX(-50%); background: var(--turq); color: var(--ink); font-weight: 900; font-size: 66px; padding: 30px 80px; border-radius: 90px; white-space: nowrap; }
+  .foot { position: absolute; bottom: 110px; width: 100%; text-align: center; font-weight: 800; font-size: 36px; color: #bcd2ec; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="logo" src="logo.png" alt="">
+  <!-- TEXT -->
+  <div class="hook">מדליקים חימום?<br><span class="hl">רגע לפני, נקו את המזגן</span></div>
+  <div class="sub">ניקוי + חיטוי · מחיר סגור מראש</div>
+  <div class="card">
+    <div class="from">החל מ-</div>
+    <div class="price">169<small>₪</small></div>
+    <div class="unit">למזגן</div>
+    <div class="tag">בהזמנת 2 מזגנים ומעלה</div>
+  </div>
+  <div class="cta">שלחו הודעה בוואטסאפ</div>
+  <div class="foot">מקריית גת עד חדרה, כולל ירושלים</div>
+</div>
+<script src="../vendor/gsap-3.15.1.min.js"></script>
+<script>
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+  tl.from('.logo', { y: -80, opacity: 0, duration: .5 })
+    .from('.hook', { y: 60, opacity: 0, duration: .6 }, .2)
+    .from('.hook .hl', { scale: .6, opacity: 0, duration: .5, ease: 'back.out(2)' }, .6)
+    .from('.sub', { opacity: 0, y: 30, duration: .4 }, 1.1)
+    .from('.card', { y: 400, opacity: 0, duration: .7, ease: 'back.out(1.4)' }, 1.5)
+    .from('.card .price', { scale: .4, duration: .5, ease: 'back.out(2.5)' }, 1.9)
+    .from('.card .tag', { opacity: 0, y: 20, duration: .35 }, 2.3)
+    .from('.cta', { y: 200, opacity: 0, duration: .5 }, 2.7)
+    .from('.foot', { opacity: 0, duration: .4 }, 3.0)
+    .to('.cta', { scale: 1.07, duration: .35, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 3.4)
+    .to({}, { duration: .6 });   // hold the end frame
+  window.tl = tl;
+</script>
+</body>
+</html>
