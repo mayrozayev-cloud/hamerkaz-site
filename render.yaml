@@ -1,0 +1,16 @@
+# פריסת משחק הפוקר "שולחן" ל-Render (שלב ניסיון, חינם)
+services:
+  - type: web
+    name: shulchan-poker
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: poker
+    branch: claude/poker-backup
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
