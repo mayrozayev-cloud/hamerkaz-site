@@ -1,0 +1,16 @@
+{
+  "name": "shulchan-poker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "משחק פוקר בעברית עם מטבעות וירטואליים בלבד",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "socket.io": "4.8.4"
+  }
+}

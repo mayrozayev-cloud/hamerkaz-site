@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1412">
+  <meta name="description" content="פוקר בעברית עם חברים — מטבעות וירטואליים בלבד, בלי כסף אמיתי.">
+  <title>שולחן — פוקר עם חברים</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- כניסה -->
+    <section id="screen-login" class="screen" hidden>
+      <div class="login-card">
+        <div class="logo" aria-hidden="true"><span>♠</span><span class="red">♥</span></div>
+        <h1>שולחן</h1>
+        <p class="tagline">פוקר עם חברים. מטבעות וירטואליים בלבד.</p>
+        <form id="login-form" autocomplete="off">
+          <label for="login-name">איך לקרוא לך ליד השולחן?</label>
+          <input id="login-name" name="name" maxlength="16" minlength="2" required placeholder="כינוי" enterkeyhint="go">
+          <button class="btn btn-primary btn-lg" type="submit">כניסה למשחק</button>
+          <p class="form-error" id="login-error" role="alert"></p>
+        </form>
+        <p class="fineprint">10,000 מטבעות במתנה בהרשמה ובונוס כל יום. אין קנייה ואין פדיון של מטבעות.</p>
+      </div>
+    </section>
+
+    <!-- לובי -->
+    <section id="screen-lobby" class="screen" hidden>
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">♠</span> שולחן</div>
+        <div class="wallet" aria-live="polite"><span class="coin" aria-hidden="true"></span><span id="wallet-coins">0</span></div>
+      </header>
+      <main class="lobby">
+        <div class="hello">
+          <h1>שלום, <span id="hello-name"></span></h1>
+          <button id="bonus-btn" class="btn btn-gold" hidden>קבלו <span id="bonus-amount"></span> מטבעות במתנה</button>
+          <p id="bonus-next" class="muted" hidden></p>
+        </div>
+        <h2 class="section-title">שולחנות</h2>
+        <ul id="table-list" class="table-list"></ul>
+      </main>
+    </section>
+
+    <!-- שולחן -->
+    <section id="screen-table" class="screen" hidden>
+      <header class="topbar">
+        <button id="back-btn" class="icon-btn" aria-label="חזרה ללובי">→</button>
+        <div class="table-title"><strong id="t-name"></strong><span id="t-blinds" class="muted"></span></div>
+        <button id="log-btn" class="icon-btn" aria-label="היסטוריית יד" aria-expanded="false">☰</button>
+      </header>
+
+      <div class="felt-wrap">
+        <div id="felt" class="felt">
+          <div class="center">
+            <div id="pot" class="pot" hidden>קופה <span class="coin" aria-hidden="true"></span><span id="pot-amount">0</span></div>
+            <div id="board" class="board" aria-label="קלפי השולחן"></div>
+            <div id="status" class="status" aria-live="polite"></div>
+          </div>
+          <div id="seats"></div>
+        </div>
+      </div>
+
+      <div id="controls" class="controls">
+        <div id="actions" class="actions" hidden>
+          <div id="raise-panel" class="raise-panel" hidden>
+            <div class="raise-presets">
+              <button data-preset="min" class="chip-btn">מינימום</button>
+              <button data-preset="half" class="chip-btn">½ קופה</button>
+              <button data-preset="pot" class="chip-btn">קופה</button>
+              <button data-preset="max" class="chip-btn">מקסימום</button>
+            </div>
+            <div class="raise-row">
+              <button class="step" data-step="-1" aria-label="הורדה">−</button>
+              <input id="raise-range" type="range" min="0" max="100" step="1" aria-label="סכום ההעלאה">
+              <button class="step" data-step="1" aria-label="הוספה">+</button>
+            </div>
+          </div>
+          <div class="action-row">
+            <button id="btn-fold" class="btn btn-fold">קיפול</button>
+            <button id="btn-call" class="btn btn-call">בדיקה</button>
+            <button id="btn-raise" class="btn btn-raise">העלאה</button>
+          </div>
+        </div>
+        <div id="idle-bar" class="idle-bar"></div>
+      </div>
+
+      <aside id="log" class="log" hidden aria-label="היסטוריית יד">
+        <div class="log-head"><strong>מה קרה ביד</strong><button id="log-close" class="icon-btn" aria-label="סגירה">✕</button></div>
+        <ol id="log-list"></ol>
+      </aside>
+    </section>
+  </div>
+
+  <!-- חלון כניסה לשולחן -->
+  <dialog id="buyin-dialog" class="sheet">
+    <form method="dialog" id="buyin-form">
+      <h2>כמה מטבעות להביא לשולחן?</h2>
+      <p class="muted" id="buyin-range"></p>
+      <output id="buyin-value" class="big-number">0</output>
+      <input id="buyin-slider" type="range" aria-label="סכום כניסה">
+      <p class="form-error" id="buyin-error" role="alert"></p>
+      <div class="sheet-actions">
+        <button value="cancel" class="btn btn-ghost" formnovalidate>ביטול</button>
+        <button value="ok" id="buyin-ok" class="btn btn-primary">שבו לשולחן</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/socket.io/socket.io.min.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
