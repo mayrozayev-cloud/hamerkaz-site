@@ -19,14 +19,16 @@
       <div class="login-card">
         <div class="logo" aria-hidden="true"><span>♠</span><span class="red">♥</span></div>
         <h1>שולחן</h1>
-        <p class="tagline">פוקר עם חברים. מטבעות וירטואליים בלבד.</p>
-        <form id="login-form" autocomplete="off">
-          <label for="login-name">איך לקרוא לך ליד השולחן?</label>
-          <input id="login-name" name="name" maxlength="16" minlength="2" required placeholder="כינוי" enterkeyhint="go">
-          <button class="btn btn-primary btn-lg" type="submit">כניסה למשחק</button>
+        <p class="tagline">פוקר עם חברים</p>
+        <form id="login-form" autocomplete="on">
+          <label for="login-name">שם משתמש</label>
+          <input id="login-name" name="username" maxlength="16" required autocomplete="username" autocapitalize="off" spellcheck="false">
+          <label for="login-code">קוד</label>
+          <input id="login-code" name="code" type="password" inputmode="numeric" maxlength="20" required autocomplete="current-password" enterkeyhint="go">
+          <button class="btn btn-primary btn-lg" type="submit">כניסה</button>
           <p class="form-error" id="login-error" role="alert"></p>
         </form>
-        <p class="fineprint">10,000 מטבעות במתנה בהרשמה ובונוס כל יום. אין קנייה ואין פדיון של מטבעות.</p>
+        <p class="fineprint">את שם המשתמש והקוד מקבלים ממנהל המשחק. המטבעות במשחק וירטואליים ואין להם ערך כספי.</p>
       </div>
     </section>
 
@@ -39,11 +41,10 @@
       <main class="lobby">
         <div class="hello">
           <h1>שלום, <span id="hello-name"></span></h1>
-          <button id="bonus-btn" class="btn btn-gold" hidden>קבלו <span id="bonus-amount"></span> מטבעות במתנה</button>
-          <p id="bonus-next" class="muted" hidden></p>
         </div>
         <h2 class="section-title">שולחנות</h2>
         <ul id="table-list" class="table-list"></ul>
+        <button id="logout-btn" class="btn btn-ghost logout">יציאה מהחשבון</button>
       </main>
     </section>
 

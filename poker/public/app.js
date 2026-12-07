@@ -63,19 +63,7 @@ function toast(msg, isError = false) {
 
 // ---------- התחברות ----------
 
-async function hello(name) {
-  const res = await emit('hello', { token: store.get(TOKEN_KEY), name });
-  if (!res.ok) {
-    $('#login-error').textContent = res.error;
-    show('screen-login');
-    return;
-  }
-  if (res.needName) {
-    show('screen-login');
-    $('#login-name').focus();
-    return;
-  }
-  store.set(TOKEN_KEY, res.token);
+function enterLobby(res) {
   state.profile = res.profile;
   state.lobby = res.lobby;
   renderProfile();
@@ -86,14 +74,52 @@ async function hello(name) {
   else show('screen-lobby');
 }
 
-$('#login-form').addEventListener('submit', (e) => {
+async function hello() {
+  const res = await emit('hello', { token: store.get(TOKEN_KEY) });
+  if (!res.ok || res.needLogin) {
+    show('screen-login');
+    return;
+  }
+  enterLobby(res);
+}
+
+$('#login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('#login-error').textContent = '';
-  hello($('#login-name').value);
+  const btn = e.submitter;
+  if (btn) btn.disabled = true;
+  const res = await emit('login', { username: $('#login-name').value, code: $('#login-code').value });
+  if (btn) btn.disabled = false;
+  if (!res.ok) {
+    $('#login-error').textContent = res.error;
+    return;
+  }
+  store.set(TOKEN_KEY, res.token);
+  $('#login-code').value = '';
+  enterLobby(res);
+});
+
+$('#logout-btn').addEventListener('click', async () => {
+  const token = store.get(TOKEN_KEY);
+  store.set(TOKEN_KEY, '');
+  await emit('logout', { token });
+  location.hash = '';
+  location.reload();
+});
+
+socket.on('kicked', (msg) => {
+  store.set(TOKEN_KEY, '');
+  state.watching = null;
+  $('#login-error').textContent = msg;
+  show('screen-login');
 });
 
 socket.on('connect', () => hello());
-socket.on('disconnect', () => toast('החיבור נותק, מתחברים מחדש…', true));
+socket.on('disconnect', (reason) => {
+  // השרת ניתק בכוונה (חסימה / קוד חדש) — מתחברים מחדש למסך הכניסה
+  if (reason === 'io server disconnect') setTimeout(() => socket.connect(), 300);
+  else toast('החיבור נותק, מתחברים מחדש…', true);
+});
 socket.on('profile', (p) => { state.profile = p; renderProfile(); });
 socket.on('lobby', (l) => { state.lobby = l; renderLobby(); });
 socket.on('table', (t) => {
@@ -113,21 +139,8 @@ function renderProfile() {
   if (!p) return;
   $('#wallet-coins').textContent = fmt(p.coins);
   $('#hello-name').textContent = p.name;
-  $('#bonus-btn').hidden = !p.canClaimBonus;
-  $('#bonus-amount').textContent = fmt(p.bonus);
-  const next = $('#bonus-next');
-  next.hidden = p.canClaimBonus;
-  if (!p.canClaimBonus) {
-    const hrs = Math.max(1, Math.ceil((p.nextBonusAt - Date.now()) / 3600000));
-    next.textContent = `הבונוס הבא בעוד ${hrs} שעות`;
-  }
 }
 
-$('#bonus-btn').addEventListener('click', async () => {
-  const res = await emit('bonus');
-  if (res.ok) toast(`קיבלת ${fmt(res.amount)} מטבעות`);
-  else toast(res.error, true);
-});
 
 function renderLobby() {
   const list = $('#table-list');

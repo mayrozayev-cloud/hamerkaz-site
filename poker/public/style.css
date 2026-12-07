@@ -280,3 +280,5 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.logout { width: 100%; margin-top: 28px; color: var(--muted); }

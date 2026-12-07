@@ -14,3 +14,6 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
+      # סיסמת לוח המנהל — ממלאים ב-Render בלבד, לא בקוד
+      - key: ADMIN_PASSWORD
+        sync: false

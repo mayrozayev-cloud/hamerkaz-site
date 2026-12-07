@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d1412">
+  <title>ניהול שחקנים</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <section id="a-login" class="screen" hidden>
+    <div class="login-card">
+      <div class="logo" aria-hidden="true"><span>♠</span></div>
+      <h1>ניהול שחקנים</h1>
+      <form id="a-login-form" class="stack">
+        <label for="a-pass">סיסמת מנהל</label>
+        <input id="a-pass" type="password" required autocomplete="current-password">
+        <button class="btn btn-primary btn-lg">כניסה</button>
+        <p class="form-error" id="a-login-error" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="a-main" class="screen" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">♠</span> ניהול</div>
+      <div class="wallet" title="סך המטבעות אצל כל השחקנים"><span class="coin" aria-hidden="true"></span><span id="a-total">0</span></div>
+    </header>
+    <main class="admin">
+      <section class="panel">
+        <h2>שחקן חדש</h2>
+        <form id="a-create" class="create-grid">
+          <label>שם משתמש<input name="username" required maxlength="16" autocomplete="off"></label>
+          <label>קוד <small class="muted">(ריק = 6 ספרות אקראיות)</small><input name="code" maxlength="20" autocomplete="off" inputmode="numeric"></label>
+          <label>מטבעות התחלה<input name="coins" type="number" min="0" step="100" value="0" inputmode="numeric"></label>
+          <button class="btn btn-primary">יצירה</button>
+        </form>
+        <p class="form-error" id="a-create-error" role="alert"></p>
+        <div id="a-credentials" class="credentials" hidden></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>שחקנים <span id="a-count" class="muted"></span></h2>
+          <input id="a-search" type="search" placeholder="חיפוש" aria-label="חיפוש שחקן">
+        </div>
+        <ul id="a-players" class="players"></ul>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 id="a-ledger-title">פעולות אחרונות</h2>
+          <button id="a-ledger-all" class="btn btn-ghost btn-sm" hidden>הכול</button>
+        </div>
+        <ol id="a-ledger" class="ledger"></ol>
+      </section>
+
+      <section class="panel">
+        <h2>גיבוי</h2>
+        <p class="muted">מורידים קובץ עם כל השחקנים, הקודים (מוצפנים) והיתרות. אם השרת מתאפס, משחזרים ממנו.</p>
+        <div class="row">
+          <button id="a-export" class="btn btn-ghost">הורדת גיבוי</button>
+          <label class="btn btn-ghost file-btn">שחזור מגיבוי<input id="a-import" type="file" accept="application/json,.json" hidden></label>
+        </div>
+      </section>
+      <button id="a-logout" class="btn btn-ghost logout">יציאה מהניהול</button>
+    </main>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="admin.js" type="module"></script>
+</body>
+</html>
